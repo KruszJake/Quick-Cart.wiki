@@ -16,4 +16,6 @@ Document how a user moves through **Quick Cart**—from first launch to building
 | **Add Item** | ![addItem](docs/addItem.png) |
 | **Profile / Settings** | ![profile](docs/profile.png) |
 
+### App Screen Flow
+![image](https://github.com/user-attachments/assets/840887e9-9f3b-4210-bca2-9f2d8c4b79e3)
 
