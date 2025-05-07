@@ -1,27 +1,36 @@
-## B. Architecture
+# F. API Documentation
 
-### Purpose
-Describe how **Quick Cart** is put together—what lives on the device, what runs in the cloud, and how third-party services (Gemini, GitHub) plug in—so new contributors can navigate the codebase and infrastructure with confidence.
+*Purpose: Describe every external Web API and Cloud Function used in **Quick Cart**, including request / response formats and authentication.*
 
-### Architecture Diagram
-```mermaid
-graph LR
-  subgraph Client
-    A[FlutterFlow\nMobile App] -- REST / gRPC --> C1(Firebase\nAuth)
-    A -- Stream --> C2(Firestore)
-    A -- HTTPS --> C3(Cloud\nFunctions)
-    A -- HTTPS --> G[Gemini API]
-    A -- SDK --> S(Firebase\nStorage)
-  end
+---
 
-  subgraph Firebase Backend
-    C1 -- UID token --> C2
-    C2 -- Trigger --> C3
-    C3 -- Secret call --> G
-    C2 -- Export --> AN(Firebase\nAnalytics)
-    C3 -- FCM --> P[Push Notifications]
-  end
+## 1. External API – Google Gemini (Pro)
 
-  subgraph DevOps
-    GH[GitHub Repo] -- Actions CI/CD --> STORE(Google Play / TestLab)
-  end
+|                     |                                                                                               |
+|---------------------|------------------------------------------------------------------------------------------------|
+| **HTTP Method**     | `POST`                                                                                         |
+| **Endpoint**        | `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent`           |
+| **Auth**            | *Query-string* API key &nbsp;`key=${GEMINI_API_KEY}`                                           |
+| **Key Management**  | `GEMINI_API_KEY` is **never checked-in**; it is<br>stored in **Google Secret Manager** and exposed to Cloud Functions as an **env var**. |
+
+### Request Body (excerpt)
+
+```json
+{
+  "contents": [
+    {
+      "role": "user",
+      "parts": [
+        { "text": "Suggest a high-protein dinner under 500 calories" }
+      ]
+    },
+    {
+      "role": "system",
+      "parts": [
+        {
+          "text": "You are an AI meal generator. Generate a meal suggestion in JSON with keys: name, type, calories, ingredients."
+        }
+      ]
+    }
+  ]
+}
