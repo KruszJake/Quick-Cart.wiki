@@ -1,3 +1,4 @@
-Purpose: Describe the user experience flow, including the navigation and interaction within the app.
-Wireframes: Visual sketches of each app screen.
-App Screen Flow: Flowchart showing the sequence of user interactions and transitions between screens.
+## C. UX Flow
+
+### Purpose
+Document how a user moves through **Quick Cart**—from first launch to building a grocery list—so designers, developers, and testers share a common mental model of navigation and interaction.
