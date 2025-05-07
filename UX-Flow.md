@@ -5,7 +5,6 @@ Document how a user moves through **Quick Cart**—from first launch to building
 ---
 
 ### Wireframes  
-*(Add the exported PNGs / SVGs from FlutterFlow or Figma to your repo’s `docs/images` folder and update the links below.)*
 
 | Screen | Wireframe |
 |--------|-----------|
