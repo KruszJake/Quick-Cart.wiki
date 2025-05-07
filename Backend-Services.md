@@ -22,7 +22,6 @@ All rules are version-controlled in the repo at **`/firebase/firestore.rules`** 
 
 ### 2.1 Firestore Rules (excerpt)
 
-```js
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
