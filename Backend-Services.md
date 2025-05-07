@@ -14,12 +14,6 @@ This page explains every Firebase (and related) backend service that powers **Qu
 | **Password policy** | Min 8 chars · lowercase / uppercase / number |
 | **After-sign-up flow** | User routed to **`/editProfile`** screen to complete profile fields |
 
-**Security rules**  
-```js
-// firestore.rules
-match /users/{uid} {
-  allow read, write: if request.auth != null && request.auth.uid == uid;
-}
 
 ## 2. Database Security
 
