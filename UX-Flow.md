@@ -8,8 +8,7 @@ Document how a user moves through **Quick Cart**—from first launch to building
 
 | Screen | Wireframe |
 |--------|-----------|
-| **Home / Landing** | 
-![homePage](https://github.com/user-attachments/assets/f2de2b95-84a3-421d-98f9-3199157fc1d8) |
+| **Home / Landing** | ![homePage](https://github.com/user-attachments/assets/f2de2b95-84a3-421d-98f9-3199157fc1d8) |
 | **Sign Up** |![signUp](https://github.com/user-attachments/assets/95dfb9ca-b2fe-4e62-b94c-0bba80d06697)|
 | **Log In** | ![login](https://github.com/user-attachments/assets/c7ff478c-c1ed-4990-ab63-60c1e46a0957) |
 | **Add Meal** | ![addMeal](https://github.com/user-attachments/assets/b9aa043b-f8e4-45dc-8f8a-ac5a81861111) |
