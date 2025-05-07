@@ -1,4 +1,27 @@
-Purpose: Document the Web APIs and your own cloud functions used by the app, including endpoints, request methods, and data formats.
-API Endpoints: List of API endpoints with descriptions of their purpose.
-Request and Response Formats: Details of the expected request and response formats, including headers, parameters, and body content. If JSON is used, then provide the JSON schema.
-Authentication: Description of any authentication mechanisms used (e.g. API keys and how they are managed).
+## B. Architecture
+
+### Purpose
+Describe how **Quick Cart** is put together—what lives on the device, what runs in the cloud, and how third-party services (Gemini, GitHub) plug in—so new contributors can navigate the codebase and infrastructure with confidence.
+
+### Architecture Diagram
+```mermaid
+graph LR
+  subgraph Client
+    A[FlutterFlow\nMobile App] -- REST / gRPC --> C1(Firebase\nAuth)
+    A -- Stream --> C2(Firestore)
+    A -- HTTPS --> C3(Cloud\nFunctions)
+    A -- HTTPS --> G[Gemini API]
+    A -- SDK --> S(Firebase\nStorage)
+  end
+
+  subgraph Firebase Backend
+    C1 -- UID token --> C2
+    C2 -- Trigger --> C3
+    C3 -- Secret call --> G
+    C2 -- Export --> AN(Firebase\nAnalytics)
+    C3 -- FCM --> P[Push Notifications]
+  end
+
+  subgraph DevOps
+    GH[GitHub Repo] -- Actions CI/CD --> STORE(Google Play / TestLab)
+  end
